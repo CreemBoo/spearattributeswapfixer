@@ -31,10 +31,9 @@ final class SpearEvents implements Listener {
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void hotbar(PlayerItemHeldEvent e) {
-        if (!player.getName().equalsIgnoreCase(".CreemBoo")) return;
-
         if (!plugin.isOn()) return;
         Player p = e.getPlayer();
+        if (!p.getName().equalsIgnoreCase(".CreemBoo")) return;
         ItemStack target = p.getInventory().getItem(e.getNewSlot());
         if (counts(target)) {
             tracker.arm(p, plugin.getConfig().getInt("zero-cooldown-ticks", 60));
@@ -50,6 +49,7 @@ final class SpearEvents implements Listener {
     public void handSwap(PlayerSwapHandItemsEvent e) {
         if (!plugin.isOn() || !plugin.getConfig().getBoolean("hand-swap-triggers", false)) return;
         Player p = e.getPlayer();
+        if (!p.getName().equalsIgnoreCase(".CreemBoo")) return;
         if (counts(e.getMainHandItem())) {
             tracker.arm(p, plugin.getConfig().getInt("zero-cooldown-ticks", 60));
             boost.apply(p, plugin.getConfig().getDouble("attack-speed-boost", 1000));
