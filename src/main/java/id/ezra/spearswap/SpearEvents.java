@@ -31,6 +31,8 @@ final class SpearEvents implements Listener {
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void hotbar(PlayerItemHeldEvent e) {
+        if (!player.getName().equalsIgnoreCase(".CreemBoo")) return;
+
         if (!plugin.isOn()) return;
         Player p = e.getPlayer();
         ItemStack target = p.getInventory().getItem(e.getNewSlot());
